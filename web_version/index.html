@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>My Tasks <span class="remaining-badge" id="remaining-badge">0</span></h1>
+        <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+          <span class="theme-icon" id="theme-icon"></span>
+        </button>
+      </div>
+      <div class="dashboard">
+        <div class="dashboard-section">
+          <div class="dashboard-label">전체 진행률</div>
+          <div class="progress-info"><span id="progress-text">0/0 완료 (0%)</span></div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-bar"></div></div>
+        </div>
+        <div class="dashboard-categories" id="category-stats"></div>
+        <div class="dashboard-footer">
+          <span id="today-count" class="today-badge">오늘 0개 추가</span>
+        </div>
+      </div>
+      <nav class="filter-nav">
+        <div class="filter-nav-label">카테고리</div>
+        <button class="filter-btn active" data-filter="all"><span class="filter-dot dot-all"></span> 전체</button>
+        <button class="filter-btn" data-filter="work"><span class="filter-dot dot-work"></span> 업무</button>
+        <button class="filter-btn" data-filter="personal"><span class="filter-dot dot-personal"></span> 개인</button>
+        <button class="filter-btn" data-filter="study"><span class="filter-dot dot-study"></span> 공부</button>
+      </nav>
+      <div class="sidebar-actions">
+        <button class="clear-completed-btn" id="clear-completed">완료된 항목 삭제</button>
+      </div>
+      <div class="shortcuts-hint">Alt+N 입력 | Alt+1~4 필터 | Alt+D 다크모드</div>
+    </aside>
+    <main class="main">
+      <div class="main-toolbar">
+        <div class="search-area">
+          <input type="text" id="search-input" placeholder="할 일 검색..." aria-label="할 일 검색">
+        </div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="todo-input" placeholder="할 일을 입력하세요 (Alt+N)" autofocus>
+        <select id="category-select" aria-label="카테고리 선택">
+          <option value="work">업무</option>
+          <option value="personal">개인</option>
+          <option value="study">공부</option>
+        </select>
+        <button id="add-btn">추가</button>
+      </div>
+      <ul id="todo-list"></ul>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

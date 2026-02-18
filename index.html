@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="app-header">
+      <h1>My Tasks <span class="remaining-badge" id="remaining-badge">0</span></h1>
+      <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+        <span class="theme-icon" id="theme-icon"></span>
+      </button>
+    </div>
+
+    <!-- 진행률 대시보드 -->
+    <div class="dashboard">
+      <div class="dashboard-main">
+        <div class="progress-info">
+          <span id="progress-text">0/0 완료 (0%)</span>
+          <span id="today-count" class="today-badge">오늘 0개 추가</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+      </div>
+      <div class="dashboard-categories" id="category-stats"></div>
+    </div>
+
+    <!-- 검색 -->
+    <div class="search-area">
+      <input type="text" id="search-input" placeholder="할 일 검색..." aria-label="할 일 검색">
+    </div>
+
+    <div class="filter-area">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="work">업무</button>
+        <button class="filter-btn" data-filter="personal">개인</button>
+        <button class="filter-btn" data-filter="study">공부</button>
+      </div>
+      <button class="clear-completed-btn" id="clear-completed" title="완료된 항목 모두 삭제">완료 삭제</button>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="todo-input" placeholder="할 일을 입력하세요 (Alt+N)" autofocus>
+      <select id="category-select" aria-label="카테고리 선택">
+        <option value="work">업무</option>
+        <option value="personal">개인</option>
+        <option value="study">공부</option>
+      </select>
+      <button id="add-btn">추가</button>
+    </div>
+    <ul id="todo-list"></ul>
+
+    <div class="shortcuts-hint" id="shortcuts-hint">
+      Alt+N 입력 | Alt+1~4 필터 | Alt+D 다크모드
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
